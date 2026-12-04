@@ -1,5 +1,12 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { IconMail, IconWorld, IconWorldMap } from '@tabler/icons-react'
+import {
+  EnvelopeSimpleIcon,
+  GithubLogoIcon,
+  GlobeSimpleIcon,
+  LinkedinLogoIcon,
+  MapPinIcon,
+  type Icon,
+} from '@phosphor-icons/react'
 
 import { RESUME_DATA } from '@/data/resume'
 import { cn } from '@/lib/utils'
@@ -8,27 +15,42 @@ export const Route = createFileRoute('/(cv)/_layout/')({
   component: ResumePage,
 })
 
+// Print reads lists as prose: "A and B", "A, B, and C".
+const listFormat = new Intl.ListFormat('en', { type: 'conjunction' })
+
+const SOCIAL_ICONS: Record<string, Icon> = {
+  LinkedIn: LinkedinLogoIcon,
+  GitHub: GithubLogoIcon,
+}
+
 function ResumePage() {
   const resumeData = RESUME_DATA
 
   return (
     <main
       className={cn(
-        'text-muted-foreground flex flex-col gap-4 text-sm *:text-pretty md:gap-8',
+        'text-muted-foreground flex flex-col gap-4 text-sm *:text-pretty md:gap-8 print:gap-3 print:leading-snug',
         '[&_section]:flex [&_section]:flex-col [&_section]:gap-2',
         '[&_h1]:text-foreground [&_h1]:text-xl [&_h1]:font-bold sm:[&_h1]:text-2xl',
-        '[&_h2]:text-foreground [&_h2]:text-lg [&_h2]:font-bold',
+        '[&_h2]:text-foreground [&_h2]:break-after-avoid [&_h2]:text-lg [&_h2]:font-bold',
       )}
     >
       {/* about */}
       <section>
-        <h1>{resumeData.name}</h1>
+        <div>
+          <h1>{resumeData.name}</h1>
+          <p className="text-foreground font-medium">{resumeData.title}</p>
+        </div>
 
         <p className="text-sm">{resumeData.description}</p>
 
-        <div className="text-foreground grid gap-2 sm:grid-cols-2">
+        <div className="text-foreground flex flex-wrap gap-x-4 gap-y-2">
           <div className="flex w-fit items-center gap-1">
-            <IconWorldMap className="size-4" />
+            <MapPinIcon
+              weight="duotone"
+              aria-hidden="true"
+              className="size-4"
+            />
             <p>{resumeData.location}</p>
           </div>
 
@@ -36,19 +58,48 @@ function ResumePage() {
             href={`mailto:${resumeData.email}`}
             className="flex w-fit items-center gap-1 underline-offset-4 hover:underline"
           >
-            <IconMail className="size-4" />
+            <EnvelopeSimpleIcon
+              weight="duotone"
+              aria-hidden="true"
+              className="size-4"
+            />
             <span>{resumeData.email}</span>
           </a>
 
           <a
             href={resumeData.website.url}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="me noopener noreferrer"
             className="flex w-fit items-center gap-1 underline-offset-4 hover:underline"
           >
-            <IconWorld className="size-4" />
+            <GlobeSimpleIcon
+              weight="duotone"
+              aria-hidden="true"
+              className="size-4"
+            />
             <span>{resumeData.website.name}</span>
           </a>
+
+          {resumeData.social.map((social) => {
+            const SocialIcon = SOCIAL_ICONS[social.name] ?? GlobeSimpleIcon
+            return (
+              <a
+                key={social.name}
+                href={social.link}
+                target="_blank"
+                rel="me noopener noreferrer"
+                className="flex w-fit items-center gap-1 underline-offset-4 hover:underline"
+              >
+                <SocialIcon
+                  weight="duotone"
+                  aria-hidden="true"
+                  className="size-4"
+                />
+                {/* Full address, not the network name: paper can't be clicked. */}
+                <span>{social.link.replace(/^https:\/\/(www\.)?/, '')}</span>
+              </a>
+            )
+          })}
         </div>
       </section>
 
@@ -56,32 +107,36 @@ function ResumePage() {
       <section>
         <h2>Skills</h2>
 
-        <div className="flex flex-wrap gap-2">
-          {resumeData.skills.map((skill, index) => (
+        <div className="flex flex-wrap gap-2 print:hidden">
+          {resumeData.skills.map((skill) => (
             <span
-              key={index}
-              className={cn(
-                'text-foreground bg-secondary rounded-md px-2 py-1 text-xs',
-                "print:px-0 print:py-0 print:text-sm print:lowercase print:after:content-[','] print:first:capitalize print:last:before:content-['and_'] print:last:after:content-['.']",
-              )}
+              key={skill}
+              className="text-foreground bg-secondary rounded-md px-2 py-1 text-xs"
             >
               {skill}
             </span>
           ))}
         </div>
+
+        <p className="text-foreground hidden print:block">
+          {listFormat.format(resumeData.skills)}.
+        </p>
       </section>
 
       {/* work experience */}
       <section>
         <h2>Work Experience</h2>
 
-        <ul className="flex flex-col gap-3">
+        <ul className="flex flex-col gap-3 print:gap-2">
           {resumeData.experiences.map((experience) => {
             const responsibilities = experience.roles.flatMap((role) =>
               role.responsibilities ? role.responsibilities : [],
             )
             return (
-              <li key={experience.company} className="flex flex-col gap-1">
+              <li
+                key={experience.company}
+                className="flex break-inside-avoid flex-col gap-1"
+              >
                 <div className="flex items-center justify-between gap-2">
                   {experience.companyUrl ? (
                     <a
@@ -121,6 +176,10 @@ function ResumePage() {
                         <span className="text-foreground font-medium">
                           {role.position}
                         </span>
+                        {/* Explains roles that overlap a full-time job. */}
+                        {role.type !== 'Full-time' && (
+                          <span> · {role.type}</span>
+                        )}
                         {experience.roles.length > 1 && (
                           <span className="text-xs italic">
                             , {role.startDate} – {role.endDate}
@@ -177,7 +236,7 @@ function ResumePage() {
             <div
               key={index}
               className={cn(
-                'ring-foreground/10 flex flex-col justify-between gap-2 rounded-md p-3 ring-1',
+                'ring-foreground/10 flex break-inside-avoid flex-col justify-between gap-2 rounded-md p-3 ring-1',
                 'print:gap-0 print:p-0 print:ring-0',
               )}
             >
@@ -198,21 +257,26 @@ function ResumePage() {
                   </h3>
                 )}
 
-                <p className="text-xs">{project.description}</p>
+                <p className="text-xs print:text-sm">
+                  {project.description}
+                  {/* Same line as the description on paper, to save a line. */}
+                  {project.tags.length > 0 && (
+                    <span className="hidden print:inline">
+                      {' '}
+                      Stack:{' '}
+                      <span className="text-foreground">
+                        {listFormat.format(project.tags)}.
+                      </span>
+                    </span>
+                  )}
+                </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2">
-                {project.tags.length > 0 && (
-                  <span className="hidden print:inline">Stack: </span>
-                )}
-
+              <div className="flex flex-wrap items-center gap-2 print:hidden">
                 {project.tags.map((tag) => (
                   <span
                     key={tag}
-                    className={cn(
-                      'text-foreground bg-secondary h-fit rounded-md px-2 py-1 text-xs',
-                      "print:px-0 print:py-0 print:text-sm print:lowercase print:after:content-[','] print:first:capitalize print:last:before:content-['and_'] print:last:after:content-['.']",
-                    )}
+                    className="text-foreground bg-secondary h-fit rounded-md px-2 py-1 text-xs"
                   >
                     {tag}
                   </span>
