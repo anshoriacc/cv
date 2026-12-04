@@ -1,10 +1,12 @@
 import type { ResumeData } from '@/data/type'
 
+export const SITE_URL = 'https://resume.anshori.com'
+
 export const RESUME_DATA: ResumeData = {
   name: 'Achmad Anshori',
   description:
-    "I'm a software engineer with 4+ years of experience in software engineering. I craft delightful user experiences with React and modern JavaScript.",
-  title: 'Software Engineer, Frontend.',
+    '4+ years building intuitive, user-friendly products with React and TypeScript, from interface to API.',
+  title: 'Software Engineer',
   location: 'Jakarta, Indonesia',
   email: 'anshoriacc@gmail.com',
   website: { url: 'https://anshori.com', name: 'anshori.com' },
@@ -14,25 +16,28 @@ export const RESUME_DATA: ResumeData = {
       link: 'https://www.linkedin.com/in/achmad-anshori',
     },
     {
-      name: 'Github',
+      name: 'GitHub',
       link: 'https://github.com/anshoriacc',
     },
   ],
   skills: [
-    'React.js',
-    'TanStack',
+    'TypeScript',
+    'JavaScript',
+    'React',
     'Next.js',
-    'Javascript',
-    'Typescript',
-    'React-Native',
+    'TanStack',
+    'React Native',
     'Node.js',
+    'NestJS',
+    'Express',
+    'Laravel',
   ],
   experiences: [
     {
       company: 'Sentra Raya Solusi',
       companyUrl: '',
       description:
-        'Working on several projects including Integra Brimob, compliance audit-trail dashboards, and Satu SDM',
+        'Working on several projects including Integra Brimob, compliance audit-trail dashboards, and Satu SDM.',
       roles: [
         {
           position: 'Full Stack Developer',
@@ -40,15 +45,9 @@ export const RESUME_DATA: ResumeData = {
           startDate: 'May 2026',
           endDate: 'Now',
           responsibilities: [
-            'Architecting the frontend foundation for Integra Brimob, establishing project structure, reusable UI components, and conventions for scalable feature development.',
+            'Architecting the frontend foundation for Integra Brimob: project structure, reusable UI components, and conventions for scalable feature development.',
           ],
-          technologies: [
-            'React',
-            'Next.js',
-            'TypeScript',
-            'Node.js',
-            'Nest.js',
-          ],
+          technologies: ['React', 'Next.js', 'TypeScript', 'Node.js', 'NestJS'],
         },
         {
           position: 'Frontend Engineer',
@@ -56,17 +55,10 @@ export const RESUME_DATA: ResumeData = {
           startDate: 'Jul 2024',
           endDate: 'Apr 2026',
           responsibilities: [
-            'Built compliance-focused audit-trail dashboards for Tugu Insurance and BSI.',
+            'Built compliance-focused audit-trail dashboards for Tugu Insurance and BSI to monitor user activity.',
             'Delivered core features for Satu SDM.',
-            'Deployed applications and resolved production issues.',
           ],
-          technologies: [
-            'React',
-            'Next.js',
-            'TypeScript',
-            'Node.js',
-            'Nest.js',
-          ],
+          technologies: ['React', 'Next.js', 'TypeScript', 'Node.js', 'NestJS'],
         },
       ],
     },
@@ -100,16 +92,10 @@ export const RESUME_DATA: ResumeData = {
           endDate: 'Nov 2025',
           responsibilities: [
             "Integrated BPJS Kesehatan's E-Klaim service into Hospita.",
-            'Improved client and server performance by adopting TanStack Query and optimizing server-side queries.',
+            'Improved client and server performance by adopting TanStack Query for data fetching and caching, and optimizing server-side queries.',
             'Investigated and resolved production issues.',
           ],
-          technologies: [
-            'React',
-            'TypeScript',
-            'Node.js',
-            'Express',
-            'Nest.js',
-          ],
+          technologies: ['React', 'TypeScript', 'Node.js', 'Express', 'NestJS'],
         },
       ],
     },
@@ -127,7 +113,7 @@ export const RESUME_DATA: ResumeData = {
           responsibilities: [
             'Built client web and mobile applications with React and React Native.',
             'Integrated third-party face-recognition services into client applications.',
-            'Deployed applications and resolved production issues.',
+            'Handled deployments and production support for client projects.',
           ],
           technologies: [
             'React',
@@ -149,42 +135,27 @@ export const RESUME_DATA: ResumeData = {
   ],
   projects: [
     {
-      name: 'Audit Trail Dashboard for Tugu Insurance & BSI',
-      url: '',
-      description:
-        'Dashboard to monitor user activity for compliance purposes.',
-      tags: ['React', 'Typescript'],
-      year: '2024',
-    },
-    {
       name: 'Diaspora Muda Sumenep',
       url: 'https://diasporamudasumenep.com/',
       description:
         'Home for Diaspora Muda Sumenep, a community for young people from Sumenep.',
-      tags: ['React', 'Next.js', 'Typescript'],
+      tags: ['React', 'Next.js', 'TypeScript'],
       year: '2024',
     },
     {
       name: 'anshori.com',
       url: 'https://anshori.com',
       description: 'My personal and portfolio website.',
-      tags: ['React', 'TanStack', 'Typescript'],
+      tags: ['React', 'TanStack', 'TypeScript'],
       year: '2023',
     },
     {
       name: 'G19 Tour & Travel',
       url: '',
       description:
-        'Reservation web application for G19 Tour & Travel. Built for final thesis project.',
-      tags: ['React', 'Next.js', 'Typescript', 'Node.js'],
+        'Reservation web app for G19 Tour & Travel, built as my final thesis.',
+      tags: ['React', 'Next.js', 'TypeScript', 'Node.js'],
       year: '2023',
-    },
-    {
-      name: 'Madura Tourism Centre',
-      url: '',
-      description: 'Information page of Madura tourism, history and culture.',
-      year: '2022',
-      tags: ['React', 'Javascript'],
     },
   ],
 }
