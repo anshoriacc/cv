@@ -1,14 +1,78 @@
 @import 'tailwindcss' source(none);
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
-@import '@fontsource-variable/jetbrains-mono';
+@import '@fontsource-variable/plus-jakarta-sans';
+
+/* Metric-matched fallbacks for Plus Jakarta Sans. Text renders in a local
+   font until the webfont arrives (font-display: swap); size-adjust makes that
+   font set the same line breaks, so the swap doesn't reflow the page.
+   Arial values measured in Chromium against the real font at each weight we
+   use (copy from this site). Roboto (Android, no Arial) uses capsize's
+   regular-weight ratio, scaled per weight like Arial. */
+@font-face {
+  font-family: 'Plus Jakarta Sans Fallback';
+  src: local('Arial'), local('ArialMT');
+  font-weight: 100 449;
+  size-adjust: 105.85%;
+  ascent-override: 98.06%;
+  descent-override: 20.97%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans Fallback';
+  src: local('Arial'), local('ArialMT');
+  font-weight: 450 549;
+  size-adjust: 107.38%;
+  ascent-override: 96.67%;
+  descent-override: 20.67%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 550 649;
+  size-adjust: 100.92%;
+  ascent-override: 102.85%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 650 900;
+  size-adjust: 102.33%;
+  ascent-override: 101.44%;
+  descent-override: 21.69%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans Fallback Roboto';
+  src: local('Roboto'), local('Roboto-Regular');
+  font-weight: 100 449;
+  size-adjust: 105.21%;
+  ascent-override: 98.66%;
+  descent-override: 21.1%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans Fallback Roboto';
+  src: local('Roboto Medium'), local('Roboto-Medium');
+  font-weight: 450 900;
+  size-adjust: 106.73%;
+  ascent-override: 97.26%;
+  descent-override: 20.8%;
+  line-gap-override: 0%;
+}
 
 @source './routes';
 @source './components';
 
-@custom-variant dark (&:is(.dark *));
+/* Follows the OS theme. Screen only: printing from a dark-mode device must
+   still give black-on-white paper. */
+@custom-variant dark (@media screen and (prefers-color-scheme: dark));
 
 :root {
+  color-scheme: light;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -28,10 +92,64 @@
   --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
   --radius: 0.625rem;
+
+  /* Elevation, lit from above (same as anshori.com). Light: a bright top
+     edge and a soft shadow cast on the page. */
+  --elev-drop: 0 1px 1px oklch(0 0 0 / 6%), 0 2px 4px -2px oklch(0 0 0 / 12%);
+  --elev-float: 0 8px 24px -6px oklch(0 0 0 / 16%);
+  --elev-primary-edge: color-mix(in oklch, var(--primary), black 15%);
+  --elev-primary-hi: oklch(1 0 0 / 18%);
+  --elev-primary-lo: oklch(0 0 0 / 20%);
+  --elev-primary-sink: oklch(0 0 0 / 30%);
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.205 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.87 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.371 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: oklch(0.556 0 0);
+
+    /* Dark: shadows vanish on a dark page, so depth comes from a black
+       hairline outside and a faint light edge on top. */
+    --elev-drop: 0 1px 2px oklch(0 0 0 / 50%);
+    --elev-float: 0 8px 24px -6px oklch(0 0 0 / 60%);
+    --elev-primary-edge: oklch(0 0 0 / 60%);
+    --elev-primary-hi: oklch(1 0 0 / 55%);
+    --elev-primary-lo: oklch(0 0 0 / 12%);
+    --elev-primary-sink: oklch(0 0 0 / 30%);
+  }
 }
 
 @theme inline {
-  --font-sans: 'JetBrains Mono Variable', monospace;
+  --font-sans:
+    'Plus Jakarta Sans Variable', 'Plus Jakarta Sans Fallback',
+    'Plus Jakarta Sans Fallback Roboto', sans-serif;
+  /* anshori.com's raised primary button, plus a float shadow because the
+     print button hovers over the page. */
+  --shadow-float-primary:
+    inset 0 1px 0 var(--elev-primary-hi), inset 0 -1px 0 var(--elev-primary-lo),
+    0 0 0 1px var(--elev-primary-edge), var(--elev-drop), var(--elev-float);
+  --shadow-float-pressed-primary:
+    inset 0 1px 2px var(--elev-primary-sink),
+    0 0 0 1px var(--elev-primary-edge), var(--elev-float);
+  --color-primary-lit: color-mix(in oklch, var(--primary), white 9%);
+  --color-primary-hover: color-mix(in oklch, var(--primary), white 16%);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -62,5 +180,13 @@
   }
   body {
     @apply bg-background text-foreground font-sans text-pretty;
+  }
+}
+
+@media print {
+  /* All sizes are rem-based, so this shrinks type and spacing together to
+     fit the resume on one page. */
+  html {
+    font-size: 14.5px;
   }
 }
