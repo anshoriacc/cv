@@ -27,5 +27,8 @@ USER nodejs
 COPY --from=builder --chown=nodejs:nodejs /app/.output ./.output
 
 EXPOSE 3000
+# Busybox wget ships with Alpine; start-interval gets a new container healthy within seconds of boot.
+HEALTHCHECK --interval=30s --timeout=3s --start-period=60s --start-interval=2s --retries=3 \
+  CMD wget -q --spider http://127.0.0.1:3000/health || exit 1
 ENTRYPOINT ["dumb-init", "--"]
 CMD ["node", ".output/server/index.mjs"]
